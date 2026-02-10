@@ -1,5 +1,11 @@
 # @vercel/agent-eval
 
+## 0.4.2
+
+### Patch Changes
+
+- [#1](https://github.com/pleaseai/agent-eval/pull/1) [`8137630`](https://github.com/pleaseai/agent-eval/commit/8137630245d1f030a25a8088a4d5a6c7de4b90f9) Thanks [@amondnet](https://github.com/amondnet)! - Support `CLAUDE_CODE_OAUTH_TOKEN` for Claude Code agent authentication. When set, the OAuth token is used instead of `ANTHROPIC_API_KEY`, enabling Claude Pro/Max subscription users to run evals without a separate API key.
+
 ## 0.4.1
 
 ### Patch Changes
