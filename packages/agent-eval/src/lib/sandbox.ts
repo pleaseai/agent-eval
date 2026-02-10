@@ -8,6 +8,7 @@ import type { Sandbox } from './types.js';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { DockerSandboxManager } from './docker-sandbox.js';
+import { CloudflareSandboxManager } from './cloudflare-sandbox.js';
 
 /**
  * Default timeout for sandbox operations (10 minutes).
@@ -17,7 +18,7 @@ export const DEFAULT_SANDBOX_TIMEOUT = 600000;
 /**
  * Supported sandbox backends.
  */
-export type SandboxBackend = 'vercel' | 'docker';
+export type SandboxBackend = 'vercel' | 'docker' | 'cloudflare';
 
 /**
  * Information about the resolved sandbox backend.
@@ -228,9 +229,13 @@ export function resolveBackend(options?: SandboxOptions): SandboxBackend {
     return options.backend;
   }
 
-  // Auto-detect: Vercel if token present, else Docker
+  // Auto-detect: Vercel if token present, Cloudflare if URL present, else Docker
   if (process.env.VERCEL_TOKEN || process.env.VERCEL_OIDC_TOKEN) {
     return 'vercel';
+  }
+
+  if (process.env.CLOUDFLARE_SANDBOX_URL) {
+    return 'cloudflare';
   }
 
   return 'docker';
@@ -256,6 +261,8 @@ export function getSandboxBackendInfo(options?: SandboxOptions): SandboxBackendI
     reason = 'auto-detected';
     if (backend === 'vercel') {
       description = `${backend} (auto-detected: VERCEL_TOKEN found)`;
+    } else if (backend === 'cloudflare') {
+      description = `${backend} (auto-detected: CLOUDFLARE_SANDBOX_URL found)`;
     } else {
       description = `${backend} (auto-detected: no VERCEL_TOKEN, using Docker)`;
     }
@@ -284,8 +291,15 @@ export function getSandboxBackendInfo(options?: SandboxOptions): SandboxBackendI
  */
 export async function createSandbox(
   options: SandboxOptions = {}
-): Promise<SandboxManager | DockerSandboxManager> {
+): Promise<SandboxManager | DockerSandboxManager | CloudflareSandboxManager> {
   const backend = resolveBackend(options);
+
+  if (backend === 'cloudflare') {
+    return CloudflareSandboxManager.create({
+      timeout: options.timeout,
+      runtime: options.runtime,
+    });
+  }
 
   if (backend === 'docker') {
     return DockerSandboxManager.create({
@@ -418,7 +432,7 @@ export function splitTestFiles(files: SandboxFile[]): {
  * Verify that no test files exist in the sandbox.
  */
 export async function verifyNoTestFiles(
-  sandbox: SandboxManager | DockerSandboxManager
+  sandbox: SandboxManager | DockerSandboxManager | CloudflareSandboxManager
 ): Promise<void> {
   const result = await sandbox.runShell(
     "find . -path './node_modules' -prune -o \\( -name '*.test.tsx' -o -name '*.test.ts' -o -name 'EVAL.ts' \\) -print"

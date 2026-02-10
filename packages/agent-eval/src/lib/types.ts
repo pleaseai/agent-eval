@@ -51,7 +51,7 @@ export type SetupFunction = (sandbox: Sandbox) => Promise<void>;
 /**
  * Sandbox backend type.
  */
-export type SandboxBackend = 'vercel' | 'docker';
+export type SandboxBackend = 'vercel' | 'docker' | 'cloudflare';
 
 /**
  * Experiment configuration.
