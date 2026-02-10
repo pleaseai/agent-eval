@@ -1,4 +1,4 @@
-# @vercel/agent-eval-playground
+# @pleaseai/agent-eval-playground
 
 A web-based dashboard for browsing agent-eval experiment results. Ships as a standalone Next.js app
 
@@ -6,10 +6,10 @@ A web-based dashboard for browsing agent-eval experiment results. Ships as a sta
 
 ```bash
 # Run from your eval project root (where results/ and evals/ live)
-npx @vercel/agent-eval-playground
+npx @pleaseai/agent-eval-playground
 
 # With options
-npx @vercel/agent-eval-playground --results-dir ./results --evals-dir ./evals --port 3001
+npx @pleaseai/agent-eval-playground --results-dir ./results --evals-dir ./evals --port 3001
 ```
 
 ### CLI Options
@@ -47,4 +47,4 @@ The CLI (`bin.mjs`) resolves the bundled `next` binary, sets `RESULTS_DIR` and `
 
 ## Publishing
 
-Published alongside `@vercel/agent-eval` via changesets. Run `npx changeset`, select `@vercel/agent-eval-playground`, and merge to main. The release workflow handles the rest via OIDC.
+Published alongside `@pleaseai/agent-eval` via changesets. Run `npx changeset`, select `@pleaseai/agent-eval-playground`, and merge to main. The release workflow handles the rest via OIDC.

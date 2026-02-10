@@ -35,7 +35,7 @@ function getPackageJson(projectName: string): string {
       private: true,
       type: 'module',
       devDependencies: {
-        '@vercel/agent-eval': `^${pkg.version}`,
+        '@pleaseai/agent-eval': `^${pkg.version}`,
         '@types/node': '^22.0.0',
         typescript: '^5.6.0',
         vitest: '^2.1.0',
@@ -112,7 +112,7 @@ Test AI coding agents to measure what actually works.
 See what will run without making API calls:
 
 \`\`\`bash
-npx @vercel/agent-eval cc --dry
+npx @pleaseai/agent-eval cc --dry
 \`\`\`
 
 ### Run Experiments
@@ -120,13 +120,13 @@ npx @vercel/agent-eval cc --dry
 Run the Claude Code experiment:
 
 \`\`\`bash
-npx @vercel/agent-eval cc
+npx @pleaseai/agent-eval cc
 \`\`\`
 
 Run the Codex experiment:
 
 \`\`\`bash
-npx @vercel/agent-eval codex
+npx @pleaseai/agent-eval codex
 \`\`\`
 
 ### View Results
@@ -134,7 +134,7 @@ npx @vercel/agent-eval codex
 Launch the web-based results viewer:
 
 \`\`\`bash
-npx @vercel/agent-eval playground
+npx @pleaseai/agent-eval playground
 \`\`\`
 
 Open [http://localhost:3000](http://localhost:3000) to browse results.
@@ -146,7 +146,7 @@ Open [http://localhost:3000](http://localhost:3000) to browse results.
  * Get the default experiment configuration template (Claude Code).
  */
 function getCCExperiment(): string {
-  return `import type { ExperimentConfig } from '@vercel/agent-eval';
+  return `import type { ExperimentConfig } from '@pleaseai/agent-eval';
 
 const config: ExperimentConfig = {
   agent: 'vercel-ai-gateway/claude-code',
@@ -164,7 +164,7 @@ export default config;
  * Get the Codex experiment configuration template.
  */
 function getCodexExperiment(): string {
-  return `import type { ExperimentConfig } from '@vercel/agent-eval';
+  return `import type { ExperimentConfig } from '@pleaseai/agent-eval';
 
 const config: ExperimentConfig = {
   agent: 'vercel-ai-gateway/codex',
@@ -362,6 +362,6 @@ Next steps:
   4. npx agent-eval
 
 For more information, see the documentation at:
-  https://github.com/vercel-labs/agent-eval
+  https://github.com/pleaseai/agent-eval
 `;
 }

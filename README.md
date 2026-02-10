@@ -1,4 +1,4 @@
-# @vercel/agent-eval
+# @pleaseai/agent-eval
 
 Test AI coding agents on your framework. Measure what actually works.
 
@@ -16,7 +16,7 @@ You're building a frontend framework and want AI agents to work well with it. Bu
 
 ```bash
 # Create a new eval project
-npx @vercel/agent-eval init my-agent-evals
+npx @pleaseai/agent-eval init my-agent-evals
 cd my-agent-evals
 
 # Install dependencies
@@ -27,10 +27,10 @@ cp .env.example .env
 # Edit .env with your AI_GATEWAY_API_KEY and VERCEL_TOKEN
 
 # Preview what will run (no API calls, no cost)
-npx @vercel/agent-eval --dry
+npx @pleaseai/agent-eval --dry
 
 # Run all experiments
-npx @vercel/agent-eval
+npx @pleaseai/agent-eval
 ```
 
 ## CLI
@@ -38,7 +38,7 @@ npx @vercel/agent-eval
 ### Run all experiments
 
 ```bash
-npx @vercel/agent-eval
+npx @pleaseai/agent-eval
 ```
 
 With no arguments, the CLI discovers every `experiments/*.ts` file and runs them all. Each experiment runs in parallel. Results with matching fingerprints are reused automatically (see [Result Reuse](#result-reuse)).
@@ -46,7 +46,7 @@ With no arguments, the CLI discovers every `experiments/*.ts` file and runs them
 ### Run a single experiment
 
 ```bash
-npx @vercel/agent-eval cc
+npx @pleaseai/agent-eval cc
 ```
 
 The argument is the experiment filename without `.ts`. This resolves to `experiments/cc.ts`.
@@ -62,18 +62,18 @@ The argument is the experiment filename without `.ts`. This resolves to `experim
 Flags work with both modes:
 
 ```bash
-npx @vercel/agent-eval --dry          # preview all experiments
-npx @vercel/agent-eval cc --dry       # preview a single experiment
-npx @vercel/agent-eval --smoke        # smoke test all experiments
-npx @vercel/agent-eval cc --smoke     # smoke test one experiment
+npx @pleaseai/agent-eval --dry          # preview all experiments
+npx @pleaseai/agent-eval cc --dry       # preview a single experiment
+npx @pleaseai/agent-eval --smoke        # smoke test all experiments
+npx @pleaseai/agent-eval cc --smoke     # smoke test one experiment
 ```
 
 ### Other commands
 
 ```bash
-npx @vercel/agent-eval init <name>          # scaffold a new eval project
-npx @vercel/agent-eval playground           # launch web-based results viewer
-npx @vercel/agent-eval playground --watch   # live mode (watches for new results)
+npx @pleaseai/agent-eval init <name>          # scaffold a new eval project
+npx @pleaseai/agent-eval playground           # launch web-based results viewer
+npx @pleaseai/agent-eval playground --watch   # live mode (watches for new results)
 ```
 
 ## Creating Evals
@@ -132,7 +132,7 @@ Use **EVAL.tsx** when your tests require JSX syntax (React Testing Library, comp
 
 ```typescript
 // experiments/my-experiment.ts
-import type { ExperimentConfig } from '@vercel/agent-eval';
+import type { ExperimentConfig } from '@pleaseai/agent-eval';
 
 const config: ExperimentConfig = {
   // Required: which agent to use
@@ -219,7 +219,7 @@ The real power is comparing different approaches. Create multiple experiment con
 
 ```typescript
 // experiments/control.ts
-import type { ExperimentConfig } from '@vercel/agent-eval';
+import type { ExperimentConfig } from '@pleaseai/agent-eval';
 
 const config: ExperimentConfig = {
   agent: 'vercel-ai-gateway/claude-code',
@@ -233,7 +233,7 @@ export default config;
 
 ```typescript
 // experiments/with-mcp.ts
-import type { ExperimentConfig } from '@vercel/agent-eval';
+import type { ExperimentConfig } from '@pleaseai/agent-eval';
 
 const config: ExperimentConfig = {
   agent: 'vercel-ai-gateway/claude-code',
@@ -254,7 +254,7 @@ export default config;
 ```
 
 ```bash
-npx @vercel/agent-eval
+npx @pleaseai/agent-eval
 ```
 
 Compare the results:
@@ -318,7 +318,7 @@ The `fingerprint` field enables result reuse across runs. The `classification` a
 Browse results in a web-based dashboard:
 
 ```bash
-npx @vercel/agent-eval playground
+npx @pleaseai/agent-eval playground
 ```
 
 This opens a local Next.js app with:
@@ -329,7 +329,7 @@ This opens a local Next.js app with:
 
 Options:
 ```bash
-npx @vercel/agent-eval playground --results-dir ./results --evals-dir ./evals --port 3001
+npx @pleaseai/agent-eval playground --results-dir ./results --evals-dir ./evals --port 3001
 ```
 
 ## Result Reuse

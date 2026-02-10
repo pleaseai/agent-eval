@@ -34,7 +34,7 @@ const pkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf-
 const program = new Command();
 
 program
-  .name('@vercel/agent-eval')
+  .name('@pleaseai/agent-eval')
   .description('Framework for testing AI coding agents in isolated sandboxes')
   .version(pkg.version);
 
@@ -230,7 +230,7 @@ program
 
 /**
  * playground command - Launch the web-based results viewer
- * Spawns @vercel/agent-eval-playground (downloaded on-demand via npx if not installed)
+ * Spawns @pleaseai/agent-eval-playground (downloaded on-demand via npx if not installed)
  */
 program
   .command('playground')
@@ -258,7 +258,7 @@ program
     // Try to run the playground package directly, fall back to npx
     const result = spawnSync(
       'npx',
-      ['@vercel/agent-eval-playground', ...playgroundArgs],
+      ['@pleaseai/agent-eval-playground', ...playgroundArgs],
       { stdio: 'inherit', cwd: process.cwd() }
     );
 

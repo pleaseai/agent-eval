@@ -1,10 +1,10 @@
 {
-  "name": "@vercel/agent-eval",
+  "name": "@pleaseai/agent-eval",
   "version": "0.4.1",
   "description": "Framework for testing AI coding agents in isolated sandboxes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vercel-labs/agent-eval.git"
+    "url": "git+https://github.com/pleaseai/agent-eval.git"
   },
   "type": "module",
   "main": "dist/index.js",
