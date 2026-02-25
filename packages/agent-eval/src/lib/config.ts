@@ -44,7 +44,7 @@ const experimentConfigSchema = z.object({
   scripts: z.array(z.string()).optional(),
   timeout: z.number().positive().optional(),
   setup: z.function().optional(),
-  sandbox: z.enum(['vercel', 'docker', 'auto']).optional(),
+  sandbox: z.enum(['vercel', 'docker', 'cloudflare', 'auto']).optional(),
   editPrompt: z.function().args(z.string()).returns(z.string()).optional(),
 });
 

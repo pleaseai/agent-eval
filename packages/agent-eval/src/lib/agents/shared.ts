@@ -5,9 +5,10 @@
 import type { ScriptResult } from './types.js';
 import type { SandboxManager } from '../sandbox.js';
 import type { DockerSandboxManager } from '../docker-sandbox.js';
+import type { CloudflareSandboxManager } from '../cloudflare-sandbox.js';
 
 /** Union type for sandbox implementations */
-type AnySandbox = SandboxManager | DockerSandboxManager;
+type AnySandbox = SandboxManager | DockerSandboxManager | CloudflareSandboxManager;
 
 /**
  * Combined validation results.

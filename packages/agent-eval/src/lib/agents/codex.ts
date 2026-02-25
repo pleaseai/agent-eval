@@ -13,6 +13,7 @@ import {
   type SandboxManager,
 } from '../sandbox.js';
 import type { DockerSandboxManager } from '../docker-sandbox.js';
+import type { CloudflareSandboxManager } from '../cloudflare-sandbox.js';
 import {
   runValidation,
   captureGeneratedFiles,
@@ -22,7 +23,7 @@ import {
 } from './shared.js';
 
 /** Union type for sandbox implementations */
-type AnySandbox = SandboxManager | DockerSandboxManager;
+type AnySandbox = SandboxManager | DockerSandboxManager | CloudflareSandboxManager;
 
 /**
  * Parse model string with optional query parameters.

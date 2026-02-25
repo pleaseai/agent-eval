@@ -168,7 +168,7 @@ const config: ExperimentConfig = {
   // Rewrite the prompt before running
   editPrompt: (prompt) => `Use the skill.\n\n${prompt}`,
 
-  // Sandbox backend (default: 'auto' -- Vercel if token present, else Docker)
+  // Sandbox backend (default: 'auto' -- Vercel if token present, Cloudflare if URL present, else Docker)
   sandbox: 'auto',
 };
 
@@ -376,8 +376,10 @@ Every run requires an API key for the agent and a token for the sandbox.
 | `AI_GATEWAY_API_KEY` | Always | Vercel AI Gateway key -- required for failure classification and for `vercel-ai-gateway/` agents |
 | `ANTHROPIC_API_KEY` | `agent: 'claude-code'` | Direct Anthropic API key |
 | `OPENAI_API_KEY` | `agent: 'codex'` | Direct OpenAI API key |
-| `VERCEL_TOKEN` | Always (pick one) | Vercel personal access token -- for local dev |
-| `VERCEL_OIDC_TOKEN` | Always (pick one) | Vercel OIDC token -- for CI/CD pipelines |
+| `VERCEL_TOKEN` | Vercel sandbox | Vercel personal access token -- for local dev |
+| `VERCEL_OIDC_TOKEN` | Vercel sandbox | Vercel OIDC token -- for CI/CD pipelines |
+| `CLOUDFLARE_SANDBOX_URL` | Cloudflare sandbox | Base URL of your Cloudflare Worker sandbox proxy |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare sandbox (optional) | API token for authenticating with the proxy |
 
 `AI_GATEWAY_API_KEY` is always required, even when using direct API agents like `claude-code` or `codex`. The framework uses it to classify failures via `anthropic/claude-sonnet-4-5` on the AI Gateway.
 
@@ -410,6 +412,33 @@ Remove the `vercel-ai-gateway/` prefix from the agent and use provider keys:
 ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-proj-...
 VERCEL_TOKEN=your-vercel-token
+```
+
+## Sandbox Backends
+
+The framework supports three sandbox backends for isolated eval execution:
+
+| Backend | How to enable | Description |
+|---------|---------------|-------------|
+| **Vercel** (default) | Set `VERCEL_TOKEN` | Remote sandboxes via [@vercel/sandbox](https://www.npmjs.com/package/@vercel/sandbox) |
+| **Docker** | No token set | Local containers via Docker |
+| **Cloudflare** | Set `CLOUDFLARE_SANDBOX_URL` | Remote sandboxes via a [Cloudflare Worker proxy](https://developers.cloudflare.com/sandbox/) |
+
+Auto-detection priority: Vercel (if `VERCEL_TOKEN` present) → Cloudflare (if `CLOUDFLARE_SANDBOX_URL` present) → Docker (fallback).
+
+Override auto-detection with `sandbox: 'vercel' | 'docker' | 'cloudflare'` in your experiment config.
+
+### Cloudflare Sandbox setup
+
+The Cloudflare backend communicates with a Worker proxy that wraps the [@cloudflare/sandbox](https://www.npmjs.com/package/@cloudflare/sandbox) SDK. To use it:
+
+1. Deploy a Cloudflare Worker that exposes sandbox operations via HTTP (see [Cloudflare Sandbox docs](https://developers.cloudflare.com/sandbox/))
+2. Set the `CLOUDFLARE_SANDBOX_URL` environment variable to your Worker's URL
+3. Optionally set `CLOUDFLARE_API_TOKEN` for authentication
+
+```bash
+CLOUDFLARE_SANDBOX_URL=https://your-sandbox-worker.your-subdomain.workers.dev
+CLOUDFLARE_API_TOKEN=your-optional-token
 ```
 
 ## Tips

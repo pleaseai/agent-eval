@@ -71,6 +71,10 @@ export {
 export type { DockerSandboxOptions } from './lib/docker-sandbox.js';
 export { DockerSandboxManager } from './lib/docker-sandbox.js';
 
+// Re-export Cloudflare sandbox
+export type { CloudflareSandboxOptions } from './lib/cloudflare-sandbox.js';
+export { CloudflareSandboxManager } from './lib/cloudflare-sandbox.js';
+
 // Re-export agent utilities
 export type { AgentRunOptions, AgentRunResult } from './lib/agents/types.js';
 

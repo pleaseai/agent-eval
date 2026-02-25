@@ -1,0 +1,265 @@
+{
+  "session_id": "2026-02-10-0513-cloudflare-sandbox-support",
+  "feature_name": "Cloudflare Sandbox Support",
+  "issue_number": 2,
+  "plan_path": ".please/plans/2026-02-10-cloudflare-sandbox.md",
+  "created_at": "2026-02-10T05:13:50.337Z",
+  "updated_at": "2026-02-10T05:14:00.000Z",
+  "status": "in_progress",
+  "current_phase": 1,
+  "phases": [
+    {
+      "number": 1,
+      "name": "Setup",
+      "status": "in_progress",
+      "started_at": "2026-02-10T05:13:50.337Z",
+      "required_actions": [
+        {
+          "id": "RA-P1-01",
+          "name": "Initialize tasklist.json",
+          "status": "completed",
+          "completed_at": "2026-02-10T05:13:50.339Z"
+        },
+        {
+          "id": "RA-P1-02",
+          "name": "Initialize session-summary.md",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P1-03",
+          "name": "Create TodoWrite",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P1-04",
+          "name": "Create/Link GitHub Issue",
+          "status": "completed",
+          "completed_at": "2026-02-10T05:14:00.000Z"
+        },
+        {
+          "id": "RA-P1-05",
+          "name": "Populate tasks array",
+          "status": "completed",
+          "completed_at": "2026-02-10T05:14:00.000Z"
+        },
+        {
+          "id": "RA-P1-06",
+          "name": "Create branch and checkout",
+          "status": "completed",
+          "completed_at": "2026-02-10T05:14:00.000Z"
+        },
+        {
+          "id": "RA-P1-07",
+          "name": "Store spec reference",
+          "status": "skipped",
+          "skipped_reason": "No spec reference found in plan"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Implementation",
+      "status": "pending",
+      "required_actions": []
+    },
+    {
+      "number": 3,
+      "name": "Quality Review",
+      "status": "pending",
+      "required_actions": [
+        {
+          "id": "RA-P3-00",
+          "name": "Run spec compliance check",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P3-01",
+          "name": "Run initial quality review",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P3-02",
+          "name": "Address critical issues",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P3-03",
+          "name": "Verify all critical issues resolved",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "PR Finalization",
+      "status": "pending",
+      "required_actions": [
+        {
+          "id": "RA-P4-01",
+          "name": "Create PR",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P4-02",
+          "name": "Archive session-summary.md",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P4-03",
+          "name": "Archive tasklist.json",
+          "status": "pending"
+        },
+        {
+          "id": "RA-P4-04",
+          "name": "Output completion summary",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "title": "Add 'cloudflare' to SandboxBackend type",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": [],
+      "files_affected": ["packages/agent-eval/src/lib/types.ts"]
+    },
+    {
+      "id": "T002",
+      "title": "Add 'cloudflare' to Zod schema enum",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": [],
+      "files_affected": ["packages/agent-eval/src/lib/config.ts"]
+    },
+    {
+      "id": "T003",
+      "title": "Create CloudflareSandboxManager class",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T001"],
+      "files_affected": ["packages/agent-eval/src/lib/cloudflare-sandbox.ts"]
+    },
+    {
+      "id": "T004",
+      "title": "Update sandbox factory and backend resolution",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/sandbox.ts"]
+    },
+    {
+      "id": "T005",
+      "title": "Update AnySandbox type in shared agent utilities",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/agents/shared.ts"]
+    },
+    {
+      "id": "T006",
+      "title": "Update AnySandbox type in claude-code agent",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/agents/claude-code.ts"]
+    },
+    {
+      "id": "T007",
+      "title": "Update AnySandbox type in codex agent",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/agents/codex.ts"]
+    },
+    {
+      "id": "T008",
+      "title": "Update AnySandbox type in opencode agent",
+      "phase": 2,
+      "status": "pending",
+      "parallel": true,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/agents/opencode.ts"]
+    },
+    {
+      "id": "T009",
+      "title": "Add Cloudflare sandbox public exports",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/index.ts"]
+    },
+    {
+      "id": "T010",
+      "title": "Create unit tests for CloudflareSandboxManager",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T003"],
+      "files_affected": ["packages/agent-eval/src/lib/cloudflare-sandbox.test.ts"]
+    },
+    {
+      "id": "T011",
+      "title": "Update README with Cloudflare sandbox documentation",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T004"],
+      "files_affected": ["README.md"]
+    },
+    {
+      "id": "T012",
+      "title": "Add changeset for version management",
+      "phase": 2,
+      "status": "pending",
+      "parallel": false,
+      "dependencies": ["T011"],
+      "files_affected": []
+    }
+  ],
+  "verification": {
+    "automated_tests": [
+      "CloudflareSandboxManager.create() calls POST /sandbox and stores sandboxId",
+      "runCommand() correctly serializes command, args, env to JSON",
+      "runShell() delegates to runCommand('bash', ['-c', ...])",
+      "readFile() returns content from response",
+      "writeFiles() sends files as JSON",
+      "uploadFiles() converts Buffer to base64 before sending",
+      "stop() calls POST /sandbox/:id/stop",
+      "Error handling: non-200 responses throw descriptive errors",
+      "Missing CLOUDFLARE_SANDBOX_URL throws in constructor",
+      "Config validation accepts sandbox: 'cloudflare'",
+      "resolveBackend() returns 'cloudflare' when CLOUDFLARE_SANDBOX_URL is set",
+      "TypeScript compilation succeeds with no errors"
+    ],
+    "manual_tests": [
+      "Run with sandbox: 'cloudflare' in experiment config against a deployed Worker proxy",
+      "Verify auto-detection works when CLOUDFLARE_SANDBOX_URL is set",
+      "Verify existing Vercel and Docker backends are unaffected"
+    ],
+    "acceptance_criteria": [
+      "CloudflareSandboxManager implements Sandbox interface from types.ts",
+      "All agents can use Cloudflare sandbox via AnySandbox type",
+      "Factory function createSandbox() dispatches correctly for 'cloudflare'",
+      "No new npm dependencies added",
+      "README documents Cloudflare sandbox setup and usage"
+    ]
+  },
+  "checkpoint_config": {
+    "mode": "auto",
+    "push_strategy": "batch",
+    "validation_required": true
+  },
+  "checkpoints": [],
+  "blockers": []
+}
